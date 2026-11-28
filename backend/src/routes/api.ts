@@ -11,15 +11,15 @@ const optionSchema = z.union([
   z.object({ id: z.string().optional(), text: z.string().optional(), label: z.string().optional() })
 ]);
 const importSchema = z.object({
-  topic: z.string().trim().min(1).max(100),
-  subtopic: z.string().trim().min(1).max(120),
+  topic: z.string().trim().min(1).max(1000),
+  subtopic: z.string().trim().min(1).max(120000),
   description: z.string().optional(),
   questions: z.array(z.object({
     id: z.string().optional(),
-    question: z.string().trim().min(1).max(2000),
-    options: z.array(optionSchema).min(2).max(10),
+    question: z.string().trim().min(1).max(20000),
+    options: z.array(optionSchema).min(2).max(10000),
     answer: z.string().min(1),
-    explanation: z.string().max(3000).optional(),
+    explanation: z.string().max(300000).optional(),
     difficulty: z.enum(['easy', 'medium', 'hard']).optional()
   })).min(1).max(1000)
 });
